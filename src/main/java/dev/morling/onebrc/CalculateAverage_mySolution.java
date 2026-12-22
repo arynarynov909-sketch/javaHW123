@@ -50,13 +50,13 @@ public class CalculateAverage_mySolution {
         String filePath = args.length > 0 ? args[0] : FILE;
 
         try (RandomAccessFile raf = new RandomAccessFile(filePath, "r");
-             FileChannel channel = raf.getChannel()) {
+                FileChannel channel = raf.getChannel()) {
 
             long fileSize = channel.size();
             int numThreads = Runtime.getRuntime().availableProcessors();
             long[] chunks = splitFile(channel, fileSize, numThreads);
-        List<Map<String, Stats>> results = Collections.synchronizedList(new ArrayList<>());
-        List<Thread> threads = new ArrayList<>();
+            List<Map<String, Stats>> results = Collections.synchronizedList(new ArrayList<>());
+            List<Thread> threads = new ArrayList<>();
 
             for (int i = 0; i < chunks.length - 1; i++) {
                 final long start = chunks[i];
@@ -65,7 +65,8 @@ public class CalculateAverage_mySolution {
                 Thread thread = new Thread(() -> {
                     try {
                         results.add(processChunk(channel, start, end));
-                    } catch (IOException e) {
+                    }
+                    catch (IOException e) {
                         throw new RuntimeException(e);
                     }
                 });
@@ -101,12 +102,12 @@ public class CalculateAverage_mySolution {
                 double avg = round(s.sum / 10.0, s.count);
 
                 sb.append(entry.getKey())
-                  .append('=')
-                  .append(roundOneDecimal(min))
-                  .append('/')
-                  .append(avg)
-                  .append('/')
-                  .append(roundOneDecimal(max));
+                        .append('=')
+                        .append(roundOneDecimal(min))
+                        .append('/')
+                        .append(avg)
+                        .append('/')
+                        .append(roundOneDecimal(max));
             }
             sb.append('}');
 

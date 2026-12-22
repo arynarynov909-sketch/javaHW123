@@ -47,3 +47,7 @@ out/
 /*.out
 out_expected.txt
 /*-timing.json
+*.txt
+*.out
+target/
+.idea/

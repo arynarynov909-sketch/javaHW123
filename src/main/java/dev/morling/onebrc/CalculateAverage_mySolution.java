@@ -1,5 +1,15 @@
 package dev.morling.onebrc;
 
+import java.util.TreeMap;
+
+import java.util.Map;
+
+import java.util.List;
+
+import java.util.Collections;
+
+import java.util.ArrayList;
+
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.MappedByteBuffer;
@@ -18,15 +28,19 @@ public class CalculateAverage_mySolution {
         long count = 0;
 
         void add(int temp) {
-            if (temp < min) min = temp;
-            if (temp > max) max = temp;
+            if (temp < min)
+                min = temp;
+            if (temp > max)
+                max = temp;
             sum += temp;
             count++;
         }
 
         void merge(Stats other) {
-            if (other.min < min) min = other.min;
-            if (other.max > max) max = other.max;
+            if (other.min < min)
+                min = other.min;
+            if (other.max > max)
+                max = other.max;
             sum += other.sum;
             count += other.count;
         }
@@ -41,9 +55,8 @@ public class CalculateAverage_mySolution {
             long fileSize = channel.size();
             int numThreads = Runtime.getRuntime().availableProcessors();
             long[] chunks = splitFile(channel, fileSize, numThreads);
-
-            List> results = Collections.synchronizedList(new ArrayList<>());
-            List<Thread> threads = new ArrayList<>();
+        List<Map<String, Stats>> results = Collections.synchronizedList(new ArrayList<>());
+        List<Thread> threads = new ArrayList<>();
 
             for (int i = 0; i < chunks.length - 1; i++) {
                 final long start = chunks[i];
@@ -103,7 +116,7 @@ public class CalculateAverage_mySolution {
 
     private static long[] splitFile(FileChannel channel, long fileSize, int numThreads) throws IOException {
         if (fileSize < 1024 * 1024) {
-            return new long[]{0, fileSize};
+            return new long[]{ 0, fileSize };
         }
         long[] chunks = new long[numThreads + 1];
         chunks[0] = 0;
@@ -159,7 +172,8 @@ public class CalculateAverage_mySolution {
                     if (b != '.' && b != '\r') {
                         temp = temp * 10 + (b - '0');
                     }
-                    if (pos == limit) break;
+                    if (pos == limit)
+                        break;
                 }
                 if (negative) {
                     temp = -temp;
